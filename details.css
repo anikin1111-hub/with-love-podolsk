@@ -1,0 +1,97 @@
+#home:focus{outline:none}
+#returnTop{
+ position:fixed;bottom:clamp(20px,3vw,48px);right:clamp(14px,2vw,40px);width:46px;height:46px;
+ display:grid;place-items:center;z-index:5;border-radius:50%;background:var(--milk);
+ color:var(--clay);box-shadow:0 3px 20px #38231624;border:1px solid #86614b33;
+}
+#returnTop svg{width:100%;height:100%}
+#returnTop circle{transform:rotate(-90deg);transform-origin:center;stroke-dasharray:100;stroke-dashoffset:calc(100 - var(--reading,0));stroke-width:1.55}
+@media(hover:hover){#returnTop:hover{transform:translateY(-3px);background:#f2e5da}}
+@media(max-width:960px){#returnTop{right:12px;bottom:calc(14px + env(safe-area-inset-bottom));width:42px;height:42px}}
+@media(prefers-reduced-motion:no-preference){
+ .signature.writing{animation:signatureReveal 1.65s cubic-bezier(.36,.03,.35,1) both}
+ #about .signature.writing path{stroke-dasharray:1;animation:drawLine 1s 1.15s ease-out both}
+ @keyframes signatureReveal{from{clip-path:inset(-50% 100% -50% -10%)}to{clip-path:inset(-50% -10% -50% -10%)}}
+}
+.dateField{min-width:0;display:grid;align-content:end;text-align:left}
+#options .dateField{width:100%}
+.dateField label{cursor:pointer}
+.dateField .openDate,#options .openDate{
+ display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;
+ font-size:1rem;text-align:left;padding:10px 4px 10px 0;border:0;border-bottom:1px solid #806c61;border-radius:0;
+}
+.openDate.empty{color:#65574e}
+.openDate:after{
+ content:'';width:19px;height:19px;flex:none;margin-left:4px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23805340' stroke-width='1.5' fill='none' stroke-linecap='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10H21M8 3V7M16 3V7M7 14H9M12 14H14M7 17H9'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#datePanel{width:min(404px,calc(100vw - 24px));height:auto;max-height:calc(100dvh - 24px);margin:auto;padding:0;background:var(--milk);color:var(--ink);border:1px solid #dac7b6;border-radius:6px;box-shadow:0 20px 70px #241b153d;overscroll-behavior:contain}
+#datePanel::backdrop{background:#211b195e;backdrop-filter:blur(4px)}
+.dateBody{padding:12px clamp(12px,4vw,24px) 20px}
+.dateIntro,.monthNav,.dateActions{display:flex;align-items:center;justify-content:space-between}
+.dateIntro{font-size:.77rem;letter-spacing:.13em;text-transform:uppercase;color:var(--clay);border-bottom:1px solid var(--rule)}
+.monthNav{margin:12px 0}
+.monthNav strong{font:normal clamp(1.7rem,6vw,2rem)/1.2 C,Georgia,serif}
+.monthNav strong:first-letter{text-transform:uppercase}
+#datePanel button{display:grid;place-items:center;min-height:44px}
+#datePanel button:focus-visible{outline:2px solid var(--clay);outline-offset:-2px}
+.monthNav button,.dateIntro button{width:44px;font:1.7rem/1 Georgia;color:var(--clay);border-radius:50%}
+.dateIntro button{margin-right:-10px}
+.days,.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.week{margin:0 0 6px;font-size:.81rem;color:#765747}
+.days button{font-size:.94rem;border-radius:50%;width:100%;max-width:44px;justify-self:center;position:relative}
+#datePanel button:disabled{opacity:.33;cursor:default}
+.days [aria-current=date]:after{content:'';position:absolute;bottom:5px;width:4px;height:4px;background:currentColor;border-radius:50%}
+@media(hover:hover){#datePanel button:enabled:hover{background:#eddcd1;color:#503b32}}
+#datePanel .days button[aria-pressed=true]{background:var(--clay);color:white;outline-color:var(--milk)}
+.dateActions{border-top:1px solid var(--rule);margin-top:12px}
+.dateActions button{color:var(--clay);padding-inline:7px}
+.dateBody small{display:block;color:#645951;font-size:.81rem}
+@media(max-width:700px){
+ .dateField .openDate{min-height:50px}
+ .signature{font-size:clamp(1.65rem,7.7vw,2.1rem)}
+ .openDate,.choiceButton{touch-action:manipulation}
+}
+
+@media(max-width:960px){
+ html{scroll-padding-top:0}
+ header{position:relative;top:auto;backdrop-filter:none}
+ header.scrolled{box-shadow:none;background:var(--milk)}
+ header::after{display:none}
+ #home{scroll-margin-top:var(--bar)}
+ :is(#services,#portfolio,#book){position:relative;isolation:isolate}
+ :is(#services,#portfolio,#book) .botanical{display:block;position:absolute;top:6px;pointer-events:none;width:clamp(35px,10vw,54px);color:#946747;opacity:.63;overflow:hidden}
+ :is(#services,#portfolio,#book) .leftStem{left:0}
+ :is(#services,#portfolio,#book) .rightStem{right:0;transform:scaleX(-1)}
+ #portfolio .botanical{color:#e8cbbb}
+ .plantFrame svg{width:100%;height:auto;display:block}
+ .plantFrame path{vector-effect:non-scaling-stroke;stroke-width:.78px}
+}
+
+@media(max-width:700px){
+ #services .cards{gap:0;margin:28px 0 22px}
+ #services article{display:grid;grid-template-columns:clamp(94px,30vw,150px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:clamp(14px,4vw,25px);padding:19px 0;border-top:1px solid var(--rule);align-items:start}
+ #services article:last-child{border-bottom:1px solid var(--rule)}
+ #services article .crop{grid-column:1;grid-row:1/4;aspect-ratio:3/4;align-self:start}
+ #services article .serviceNo{display:none}
+ #services article h3,#services article p,#services article .line{grid-column:2}
+ #services article h3{font-size:clamp(23px,6.1vw,30px);line-height:1.04;margin:0 0 8px;text-wrap:pretty}
+ #services article p{font-size:14px;line-height:1.46;margin:0}
+ #services article .line{justify-self:start;align-self:end;font-size:14px;padding-top:12px;padding-bottom:5px}
+ #choose .messengers .btn{min-height:46px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #services article.visible{animation:service-in .62s cubic-bezier(.2,.7,.25,1) backwards}
+ @keyframes service-in{from{opacity:0;transform:translateY(12px)}}
+ #choose:popover-open{animation:quick-in .28s ease-out}
+ @keyframes quick-in{from{opacity:0;transform:translateY(8px)}}
+}
+
+.gallery .tile .crop img[data-file="liner.webp"]{object-position:50% 20%}
+.gallery .tile .crop img[data-file="tulips.webp"]{object-position:50% 16%}
+.gallery .tile .crop img[data-file="garden.webp"]{object-position:50% 20%}
+.gallery .tile .crop img[data-file="field.webp"]{object-position:50% 40%}
+.gallery .tile .crop img[data-file="daisies.webp"]{object-position:50% 42%}
+
+#dateHint{margin-top:12px;line-height:1.45;text-wrap:balance}
+@media (max-width:380px){header .quick{padding-inline:7px;white-space:nowrap;font-size:12px}}
